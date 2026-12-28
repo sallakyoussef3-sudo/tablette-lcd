@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditions | Tablette LCD</title>
+<meta name="description" content="Conditions de la page de présentation de la tablette d'écriture LCD 8,5 pouces.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0A7F66">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(manrope-latin-var.woff2) format('woff2')}
+[hidden]{display:none!important}
+:root{
+  --bg:#FFFFFF;--surface:#F1FAF5;--surface-2:#FFFFFF;
+  --line:rgba(16,42,34,.13);--line-strong:rgba(16,42,34,.24);
+  --text:#10241D;--text-soft:#3E5A50;--muted:#68807A;
+  --brand:#0A7F66;--brand-bright:#0E9B7C;--brand-soft:rgba(10,127,102,.11);--price:#C2410C;
+  --s-25:2px;--s-50:4px;--s-75:8px;--s-100:12px;--s-200:16px;--s-300:24px;--s-400:32px;--s-500:40px;--s-600:48px;--s-700:64px;--s-800:80px;--s-900:96px;
+  --r-4:4px;--r-8:8px;--r-12:12px;--r-16:16px;--r-24:24px;--r-full:999px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:#E7F4EE}
+body{margin:0 auto;max-width:520px;background:var(--bg);color:var(--text);font-family:'Manrope',system-ui,sans-serif;font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased;overflow-x:hidden;border-inline:1px solid var(--line);min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+h1,h2,p,ul{margin:0}
+h1,h2{font-weight:600;text-wrap:balance}
+p{text-wrap:pretty}
+ul{padding:0;list-style:none}
+::selection{background:var(--brand);color:#fff}
+.heading-3{font-size:24px;line-height:32px;font-weight:600}
+.heading-6{font-size:20px;line-height:28px;font-weight:600}
+.body-3{font-size:16px;line-height:24px;font-weight:400}
+.body-5{font-size:14px;line-height:20px;font-weight:500}
+.caption-1{font-size:14px;line-height:20px;font-weight:500}
+.caption-2{font-size:14px;line-height:20px;font-weight:400}
+.soft{color:var(--text-soft)}
+.muted{color:var(--muted)}
+.brandc{color:var(--brand)}
+.skip{position:absolute;top:-48px;left:var(--s-200);background:var(--brand);color:#fff;padding:var(--s-75) var(--s-200);border-radius:var(--r-8);z-index:100;transition:top .3s var(--ease)}
+.skip:focus{top:var(--s-100)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:var(--r-4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-75);padding:var(--s-75) var(--s-200);border-radius:var(--r-12);border:0;cursor:pointer;text-align:center;min-height:40px;transition:transform .3s var(--ease),background-color .3s var(--ease),color .3s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--brand);color:#fff}
+.btn-main:hover{background:var(--brand-bright)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line-strong)}
+.btn-ghost:hover{background:var(--surface)}
+.btn-sm{padding:var(--s-50) var(--s-100);min-height:36px;border-radius:var(--r-8);font-size:14px;line-height:20px;font-weight:600}
+.btn-md{font-size:16px;line-height:24px;font-weight:600}
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.top-inner{width:100%;max-width:520px;margin-inline:auto;padding:var(--s-200) var(--s-300);display:flex;align-items:center;justify-content:space-between;gap:var(--s-200)}
+.brand{display:flex;align-items:center;gap:var(--s-75);white-space:nowrap}
+.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-12);background:var(--brand);color:#fff}
+.brand-mark svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.brand-name{display:flex;flex-direction:column;line-height:1}
+.brand-name strong{font-size:16px;line-height:24px;font-weight:600}
+.brand-name span{font-size:12px;line-height:16px;color:var(--muted);letter-spacing:.04em}
+.page{padding:var(--s-500) 0 var(--s-700);flex:1}
+.container{width:100%;max-width:520px;margin-inline:auto;padding-inline:var(--s-300)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-24);padding:var(--s-400) var(--s-300)}
+.eyebrow{display:inline-block;margin-bottom:var(--s-100);color:var(--brand);letter-spacing:.02em}
+.card h1{margin-bottom:var(--s-200)}
+.card h2{margin-top:var(--s-400);margin-bottom:var(--s-100)}
+.card p+p{margin-top:var(--s-100)}
+.card ul{display:grid;gap:var(--s-75);margin-top:var(--s-100)}
+.card ul li{position:relative;padding-left:var(--s-200);color:var(--text-soft)}
+.card ul li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:var(--r-full);background:var(--brand)}
+.card a:not(.btn){color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.card strong{color:var(--text)}
+.toc{display:flex;flex-wrap:wrap;gap:var(--s-75);margin-top:var(--s-300)}
+.toc a{display:inline-flex;align-items:center;padding:var(--s-50) var(--s-100);border-radius:var(--r-full);background:#fff;border:1px solid var(--line);color:var(--text-soft)!important;text-decoration:none!important;transition:border-color .3s var(--ease),color .3s var(--ease)}
+.toc a:hover{border-color:var(--line-strong);color:var(--text)!important}
+.price-row{display:flex;align-items:baseline;gap:var(--s-100);margin-top:var(--s-100);padding:var(--s-200);border-radius:var(--r-12);background:#fff;border:1px solid var(--line)}
+.price-row strong{font-size:24px;line-height:32px;font-weight:600;color:var(--price)}
+.foot{margin-top:var(--s-400);padding-top:var(--s-300);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s-200);align-items:flex-start}
+.foot-note{color:var(--muted)}
+.site-foot{border-top:1px solid var(--line);background:var(--surface)}
+.site-foot-inner{width:100%;max-width:520px;margin-inline:auto;padding:var(--s-300);display:flex;flex-direction:column;gap:var(--s-100);color:var(--muted)}
+.site-foot a{color:var(--text-soft)}
+.site-foot a:hover{color:var(--text)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip body-5" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="index.html" aria-label="Tablette LCD, retour à la page de présentation">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.5" y="2.5" width="13" height="19" rx="2.5"/><path d="M9.5 18.5h5"/></svg></span>
+      <span class="brand-name"><strong>Tablette LCD</strong><span>8,5 POUCES</span></span>
+    </a>
+    <a class="btn btn-ghost btn-sm" href="index.html">Retour à la page</a>
+  </div>
+</header>
+
+<main id="contenu" class="page">
+  <div class="container">
+    <article class="card">
+      <p class="eyebrow caption-1">Informations légales</p>
+      <h1 class="heading-3">Conditions</h1>
+      <p class="body-3 soft">Cette page présente la tablette d'écriture LCD 8,5 pouces au prix de 20 000 F CFA l'unité, avec paiement à la livraison en Côte d'Ivoire.</p>
+
+      <div class="price-row">
+        <strong>20 000 F CFA</strong>
+        <span class="caption-1 muted">Prix par tablette · Paiement à la livraison</span>
+      </div>
+
+      <nav class="toc caption-2" aria-label="Sommaire">
+        <a href="#commande">Commande et livraison</a>
+        <a href="#prix">Prix et paiement</a>
+        <a href="#images">Images et informations</a>
+        <a href="#donnees">Données personnelles</a>
+      </nav>
+
+      <h2 class="heading-6" id="commande">Commande et livraison</h2>
+      <p class="body-3 soft">La commande est enregistrée depuis le formulaire de cette page, puis transmise à notre partenaire Cod In Africa, qui assure la confirmation par téléphone, l'expédition et la livraison en Côte d'Ivoire. Notre équipe vous appelle pour confirmer votre ville et votre adresse avant l'envoi. La disponibilité du produit dépend de leur stock.</p>
+      <ul class="body-3">
+        <li>Commandez avec votre nom complet, un numéro de téléphone joignable et votre ville.</li>
+        <li>L'indicatif de la Côte d'Ivoire (+225) est ajouté automatiquement devant votre numéro.</li>
+        <li>Vous ne payez rien sur cette page : le paiement se fait à la réception de la tablette.</li>
+      </ul>
+
+      <h2 class="heading-6" id="prix">Prix et paiement</h2>
+      <p class="body-3 soft">Le prix affiché est de <strong>20 000 F CFA par tablette</strong>, en francs CFA (XOF). Si vous commandez plusieurs tablettes, le total affiché dans le formulaire est la quantité multipliée par 20 000 F CFA. Le paiement se fait à la livraison, au moment de la réception, auprès du livreur.</p>
+
+      <h2 class="heading-6" id="images">Images et informations</h2>
+      <p class="body-3 soft">Les images et les caractéristiques présentées sont fournies par le partenaire et sont non contractuelles. Elles peuvent évoluer sans préavis. Les mentions comme l'écran 8,5 pouces, la pile CR2025, le stylet de rechange ou les 50 000 utilisations annoncées sont celles de la fiche produit du partenaire. La couleur disponible est confirmée lors de l'appel.</p>
+
+      <h2 class="heading-6" id="donnees">Données personnelles</h2>
+      <p class="body-3 soft">Les informations saisies dans le formulaire servent uniquement à traiter et livrer votre commande. Le détail est décrit dans notre <a href="confidentialite.html">politique de confidentialité</a>.</p>
+
+      <div class="foot">
+        <p class="foot-note caption-2">Dernière mise à jour : 29 décembre 2026.</p>
+        <a class="btn btn-main btn-md" href="index.html">Retour à la page</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-inner caption-2">
+    <p>© 2026 Tablette LCD. Tous droits réservés.</p>
+    <p><a href="conditions.html">Conditions</a> · <a href="confidentialite.html">Confidentialité</a></p>
+  </div>
+</footer>
+</body>
+</html>
