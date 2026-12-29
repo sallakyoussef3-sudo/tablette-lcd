@@ -660,19 +660,24 @@ function postOrder(data,mode,timeoutMs){
     var opts={method:'POST',mode:mode,body:orderBody(data)};
     if(ctrl)opts.signal=ctrl.signal;
     fetch(SHEET_URL,opts).then(function(res){
-      clearTimeout(timer);
-      if(mode==='cors'&&res&&res.type!=='opaque'&&!res.ok){reject(new Error('http-'+res.status));return;}
-      resolve(true);
+      if(mode!=='cors'||!res||res.type==='opaque'){clearTimeout(timer);resolve(true);return;}
+      if(!res.ok){clearTimeout(timer);reject(new Error('http-'+res.status));return;}
+      res.text().then(function(txt){
+        clearTimeout(timer);
+        var j=null;try{j=JSON.parse(txt);}catch(err){}
+        if(j&&j.ok===false){var e=new Error('refused:'+(j.error||''));e.refused=true;reject(e);return;}
+        resolve(true);
+      },function(){clearTimeout(timer);resolve(true);});
     },function(err){clearTimeout(timer);reject(err);});
   });
 }
-/* true seulement si la commande a atteint le serveur. 'cors' lit le statut HTTP ; en cas de vraie erreur réseau, nouvel essai en 'no-cors'.
-   Un délai dépassé est ambigu (le serveur a peut-être enregistré) : pas de renvoi automatique. */
+/* true seulement si le serveur a confirmé l'enregistrement ({ok:true}). 'refused' = le serveur a répondu ok:false : inutile de renvoyer.
+   En cas de vraie erreur réseau, nouvel essai en 'no-cors' (réponse opaque). Un délai dépassé est ambigu : pas de renvoi automatique. */
 function sendOrderToSheet(data){
   if(!SHEET_URL||!window.fetch)return Promise.resolve(false);
   return new Promise(function(resolve){
     postOrder(data,'cors',15000).then(function(){resolve(true);},function(err){
-      if(err&&err.timedOut){resolve(false);return;}
+      if(err&&(err.timedOut||err.refused)){resolve(false);return;}
       setTimeout(function(){postOrder(data,'no-cors',12000).then(function(){resolve(true);},function(){resolve(false);});},700);
     });
   });
