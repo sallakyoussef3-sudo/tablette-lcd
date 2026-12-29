@@ -338,6 +338,11 @@ fbq('track', 'PageView');
         <input id="fCity" name="city" type="text" autocomplete="address-level2" placeholder="Ex. Abidjan" maxlength="60" aria-describedby="eCity" required>
         <span class="err caption-5" id="eCity" aria-live="polite"></span>
       </div>
+      <div class="field" id="wAddress">
+        <label for="fAddress" class="lbl body-5">Quartier et adresse</label>
+        <input id="fAddress" name="address" type="text" autocomplete="street-address" placeholder="Ex. Cocody, rue 12, maison bleue" maxlength="200" aria-describedby="eAddress" required>
+        <span class="err caption-5" id="eAddress" aria-live="polite"></span>
+      </div>
       <div class="totals">
         <div class="qty-block">
           <span class="lbl caption-4 muted" id="qtyLbl">Quantité</span>
@@ -356,13 +361,8 @@ fbq('track', 'PageView');
       <button class="btn btn-main btn-lg btn-block button-lg btn-loading" id="submitBtn" type="submit" aria-busy="false"><span id="submitTxt">Commander maintenant</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg><span class="btn-load" aria-hidden="true"><span></span></span></button>
       <p class="terms caption-5">En confirmant votre commande, vous acceptez les <a href="conditions.html" target="_blank" rel="noopener">conditions de commande</a> et la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
       <details class="more">
-        <summary class="body-5"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Ajouter une adresse ou une précision (optionnel)</summary>
+        <summary class="body-5"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Ajouter une précision (optionnel)</summary>
         <div class="more-body">
-          <div class="field" id="wAddress">
-            <label for="fAddress" class="lbl body-5">Quartier et adresse</label>
-            <input id="fAddress" name="address" type="text" autocomplete="street-address" placeholder="Ex. Cocody, rue 12, maison bleue" maxlength="200" aria-describedby="eAddress">
-            <span class="err caption-5" id="eAddress" aria-live="polite"></span>
-          </div>
           <div class="field">
             <label for="fNote" class="lbl body-5">Précision</label>
             <textarea id="fNote" name="note" maxlength="300" placeholder="Un détail pour la livraison ou un moment pour vous appeler"></textarea>
@@ -730,7 +730,9 @@ function validate(){
   var city=fields.city.input.value.replace(/\s+/g,' ').trim();
   if(city.length<2){setError(fields.city,'Entrez votre ville.');ok=false;firstBad=firstBad||fields.city.input;}
   else setError(fields.city,'');
-  setError(fields.address,'');
+  var address=fields.address.input.value.replace(/\s+/g,' ').trim();
+  if(address.length<4){setError(fields.address,'Entrez votre quartier et votre adresse.');ok=false;firstBad=firstBad||fields.address.input;}
+  else setError(fields.address,'');
   if(firstBad)firstBad.focus({preventScroll:false});
   return ok;
 }
